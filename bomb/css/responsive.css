@@ -1,0 +1,29 @@
+/* =========================================================
+   BOMB — responsive.css
+   ========================================================= */
+
+/* سطح المكتب الواسع: أظهر الشريط الجانبي */
+@media (min-width: 880px){
+  .feed-layout{ grid-template-columns: minmax(0,1fr) 300px; }
+  .sidebar-col{ display:block; }
+}
+
+/* الشاشات المتوسطة وأصغر: شريط تنقّل سفلي بنمط التطبيقات */
+@media (max-width: 720px){
+  .nav-tabs-desktop{ display:none; }
+  .bottom-nav{ display:flex; }
+  .app-shell{ padding-bottom: calc(var(--bottom-nav-h) + 8px); }
+  .messages-layout{ grid-template-columns: 1fr; }
+  .conversations-panel{ max-height: 260px; }
+  .chat-panel, .chat-active{ min-height: 60vh; }
+}
+
+@media (max-width: 480px){
+  .navbar{ padding: 0 10px; gap:10px; }
+  .nav-search{ max-width: 150px; }
+  .main-content{ padding: 14px 8px 40px; }
+  .profile-header-card{ padding:16px; gap:14px; }
+  .avatar-lg{ width:72px; height:72px; }
+  .profile-stats{ gap:16px; }
+  .suggestion-card{ flex-basis: 108px; }
+}

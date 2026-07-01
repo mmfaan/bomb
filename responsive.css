@@ -1,0 +1,99 @@
+/* =========================================================
+   BOMB — responsive.css  (mobile-first)
+   ========================================================= */
+
+/* ── سطح المكتب الواسع: أظهر الشريط الجانبي ── */
+@media (min-width: 880px){
+  .feed-layout{ grid-template-columns: minmax(0,1fr) 300px; }
+  .sidebar-col{ display:block; }
+}
+
+/* ── شاشات متوسطة وأصغر: تجربة تطبيق موبايل كاملة ── */
+@media (max-width: 720px){
+
+  /* إخفاء شريط تنقّل سطح المكتب وإظهار الشريط السفلي */
+  .nav-tabs-desktop{ display:none; }
+  .bottom-nav{ display:flex; }
+
+  /* الـ main-content يملأ المساحة بدون التداخل مع الشريط السفلي */
+  .main-content{
+    padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 8px);
+    /* المسافة الأفقية أضيق */
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* قسم الرسائل: يملأ المساحة المتاحة بالضبط */
+  #section-messages{
+    height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - var(--safe-bottom));
+    overflow: hidden;
+  }
+  .messages-layout{
+    display: block;
+    height: 100%;
+    position: relative;
+  }
+  .conversations-panel{
+    width: 100%;
+    height: 100%;
+    display: block;
+    padding: 6px;
+  }
+  .chat-panel{
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    display: none;
+    background: var(--surface);
+    border-radius: 0;
+    border: none;
+    z-index: 5;
+  }
+  /* عند فتح محادثة: أخفِ قائمة المحادثات وأظهر نافذة الدردشة كاملة */
+  #section-messages.mobile-chat-open .conversations-panel{ display: none; }
+  #section-messages.mobile-chat-open .chat-panel{ display: flex; }
+  /* زر الرجوع في رأس الدردشة يظهر فقط على الموبايل */
+  #section-messages.mobile-chat-open .chat-back-btn{ display: flex; }
+
+  /* تكبير مستهدفات اللمس */
+  .btn-icon{ min-width: 42px; min-height: 42px; }
+  .nav-tab{ padding: 10px 12px; }
+
+  /* الفيد: عمود واحد بدون شريط جانبي */
+  .feed-layout{ display:block; }
+  .sidebar-col{ display:none; }
+  .feed-col{ max-width: 100%; margin: 0; }
+
+  /* التعليقات تصبح كاملة العرض */
+  .msg-bubble{ max-width: 82%; }
+  .msg-voice audio{ width: 190px; }
+
+  /* الملف الشخصي */
+  .profile-header-card{ padding:14px; gap:12px; }
+  .avatar-lg{ width:68px; height:68px; }
+  .profile-stats{ gap:14px; }
+  .profile-top-row{ gap:10px; flex-wrap: wrap; }
+
+  /* المجتمعات */
+  .community-grid{ grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* شريط البحث في الناف */
+  .nav-search-wrap{ max-width: 180px; }
+}
+
+@media (max-width: 400px){
+  .navbar{ padding: 0 8px; gap: 6px; }
+  .wordmark{ font-size: 1.1rem; }
+  .nav-search-wrap{ max-width: 120px; }
+  .main-content{ padding-left: 6px; padding-right: 6px; }
+  .community-grid{ grid-template-columns: 1fr; }
+  .suggestion-card{ flex-basis: 100px; }
+  .profile-stats{ gap: 10px; }
+}
+
+/* ── لمس: تعطيل التأثيرات الزرقاء على الأزرار في iOS ── */
+@media (hover: none){
+  .btn:hover, .btn-icon:hover, .nav-tab:hover{ background: initial; opacity: initial; color: initial; }
+  .conversation-item:hover{ background: initial; }
+  .suggestion-card:hover, .post-card:hover, .community-card:hover{ box-shadow: initial; }
+}
